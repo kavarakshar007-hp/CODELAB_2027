@@ -1,0 +1,6 @@
+{
+  "name": "SkillBridge AI",
+  "description": "An intelligent curriculum-alignment and workforce-development platform connecting academic curricula with evolving industry skill requirements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

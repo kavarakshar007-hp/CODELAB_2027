@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-sb-aqua: #88BDBC;
+  --color-sb-primary: #254E58;
+  --color-sb-deep: #112D32;
+  --color-sb-charcoal: #4F4A41;
+  --color-sb-muted: #6E6658;
+  --color-sb-canvas: #F5F7F5;
+  --color-sb-surface: #FFFFFF;
+  --color-sb-border: #E1E9E7;
+  --color-sb-ink: #172C2E;
+
+  --color-status-covered: #1F6E4A;
+  --color-status-covered-bg: #E8F3EE;
+  --color-status-partial: #9A6314;
+  --color-status-partial-bg: #F9F0E1;
+  --color-status-missing: #9E2F2B;
+  --color-status-missing-bg: #F8E8E7;
+  --color-status-unverified: #6E6658;
+  --color-status-unverified-bg: #EFECE6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-sb-ink);
+    background-color: var(--color-sb-canvas);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #254E58;
+    outline-offset: 2px;
+  }
+}
+
+.sb-hero-glow {
+  background-image:
+    radial-gradient(ellipse 60% 55% at 72% 40%, rgba(136, 189, 188, 0.16), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 15% 85%, rgba(37, 78, 88, 0.35), transparent 75%);
+}
+
+.sb-grid-texture {
+  background-image:
+    linear-gradient(to right, rgba(136, 189, 188, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(136, 189, 188, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Custom restrained React Flow styling */
+.react-flow__node {
+  font-family: var(--font-sans);
+}
+.react-flow__controls {
+  box-shadow: 0 1px 3px rgba(17, 45, 50, 0.08);
+  border: 1px solid #E1E9E7;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: #FFFFFF;
+  border-bottom: 1px solid #E1E9E7;
+  color: #254E58;
+}
+.react-flow__controls-button:hover {
+  background: #F5F7F5;
+}
+
+/* Clean print stylesheet for PDF report export */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #172C2E !important;
+  }
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-surface {
+    border: 1px solid #CBD5D2 !important;
+    box-shadow: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
